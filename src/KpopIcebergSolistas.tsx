@@ -319,6 +319,30 @@ const Toma: React.FC<{ segmento: Segmento; indice: number; nivel: number }> = ({
   const escala = modo === 0 ? zoomIn : modo === 1 ? zoomOut : modo === 2 ? 1.1 : punch;
   const x = modo === 2 ? panX : 0;
   const tinte = 0.06 + nivel * 0.022;
+  if (segmento.vertical) {
+    // Clip vertical: se usa vertical y grande (altura completa, centrado),
+    // sin fondo desenfocado ni estirarlo a horizontal.
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#04101f", alignItems: "center" }}>
+        <OffthreadVideo
+          src={staticFile(`segmentos/${segmento.archivo}`)}
+          muted
+          style={{
+            height: "100%",
+            width: "auto",
+            transform: `scale(${escala})`,
+          }}
+        />
+        <AbsoluteFill style={{ backgroundColor: `rgba(8,30,70,${tinte})` }} />
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(to top, rgba(2,8,20,0.6) 0%, rgba(2,8,20,0) 38%)",
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ backgroundColor: "#04101f" }}>
       <OffthreadVideo
