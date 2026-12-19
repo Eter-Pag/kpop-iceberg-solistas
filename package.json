@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "typescript": "^5.5.0"
+  },
+  "name": "kpop-iceberg-solistas",
+  "private": true,
+  "scripts": {
+    "render": "remotion render KpopIcebergSolistas out/video.mp4 --scale=1.3333333333333333",
+    "still": "remotion still KpopIcebergSolistas out/still.png --frame=900 --scale=1.3333333333333333",
+    "studio": "remotion studio"
+  },
+  "version": "1.0.0"
+}
